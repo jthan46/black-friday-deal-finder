@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSift — Hand-Checked Black Friday Deals</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, each found and price-checked by a person, with an honest verdict on whether it is really a deal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5b83d' d='M3 3h8l10 10-8 8L3 11z'/%3E%3Ccircle cx='8' cy='8' r='2.4' fill='%2316130e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="#/">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="2.4" fill="#16130e"/></svg>
+    <span class="brand-name">DealSift</span>
+  </a>
+  <p class="site-tagline">Black Friday deals a person actually checked.</p>
+  <p class="site-stats" id="site-stats"></p>
+</header>
+
+<main id="app">
+  <section id="home-view">
+    <div class="hero">
+      <h1>Every deal here was read at the store, priced twice, and given an honest verdict.</h1>
+      <p>No scraped firehose, no padded discounts passed off as bargains. A short list of
+      Black Friday and Cyber Monday deals, each with its sale price, its usual price, when
+      the price was checked, where it was read, and a verdict that will tell you when a
+      "deal" is not one.</p>
+    </div>
+
+    <h2 class="section-title">Top scored right now</h2>
+    <div class="featured" id="featured"></div>
+
+    <form class="toolbar" id="toolbar">
+      <label class="field field-search">
+        <span>Search deals</span>
+        <input type="search" id="f-q" placeholder="Try &quot;Sony&quot;, &quot;TV&quot;, &quot;Kindle&quot;..." autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Store</span>
+        <select id="f-store"></select>
+      </label>
+      <label class="field">
+        <span>Discount</span>
+        <select id="f-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+          <option value="60">60% off or more</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Sort by</span>
+        <select id="f-sort">
+          <option value="score">Top scored</option>
+          <option value="pct">Biggest % off</option>
+          <option value="saved">Biggest $ saved</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </label>
+      <label class="field field-check">
+        <input type="checkbox" id="f-lows">
+        <span>New lows only</span>
+      </label>
+    </form>
+    <nav class="chips" id="category-chips" aria-label="Filter by category"></nav>
+
+    <p class="result-count" id="result-count"></p>
+    <div class="grid" id="grid"></div>
+    <div id="empty"></div>
+  </section>
+
+  <section id="detail-view" hidden></section>
+</main>
+
+<footer class="site-foot">
+  <h2>How DealSift checks a deal</h2>
+  <p>Every price on this page was read on Saturday, Nov 28, 2026 (UTC), either on the
+  store's own product page or in a named deals roundup that names the store, and each
+  deal says which. A verdict is only "New low" when a price tracker or the store backs
+  it; when a list price looks padded, the deal says so and its score pays for it. Prices
+  and stock change fast this weekend, so the store's page is always the final word.</p>
+  <p class="foot-line">DealSift is an independent deal finder. Store names belong to their owners; links go to the stores' own product pages.</p>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
